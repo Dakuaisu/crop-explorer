@@ -25,6 +25,9 @@ and the model runs in the page.
 - **Input guidance.** The dataset does not document the NPK units or the duration represented by rainfall.
 - **Editable example.** “Load rice example” fills N 90, P 42, K 43, temperature 20.9 °C, humidity 82%,
   pH 6.5 and rainfall 203 mm. It does not run the model until you submit the form.
+- **Ranked dataset matches.** Results list all 22 crops by GaussianNB log score and compare the winner
+  with the runner-up using the inputs, fitted training means and feature log-score contributions. These
+  differences are not percentages, causal explanations or field advice; class priors also affect the score.
 - **Exact parity with scikit-learn.** A test checks that the browser returns scikit-learn's label on all
   2,200 dataset rows.
 
@@ -41,7 +44,8 @@ flowchart LR
 
 `train.py` fits the model with scikit-learn and exports the parameters it uses at predict time. It also
 writes scikit-learn's prediction for every row. `predict.js` repeats the same log-probability calculation
-in JavaScript, and `predict.test.js` checks that its answers match exactly.
+in JavaScript, ranks ties in model class order, and breaks down the winner-versus-runner-up score. The
+parity test checks that its answers match scikit-learn exactly.
 
 ## Tech stack
 

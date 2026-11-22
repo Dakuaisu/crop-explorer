@@ -104,4 +104,17 @@ describe('crop form', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
     expect(screen.queryByRole('status')).toBeNull()
   })
+
+  it('shows ranked matches and explains the winner against the runner-up', () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    const ranking = screen.getByRole('list', { name: 'Ranked crop matches' })
+    expect(ranking.querySelectorAll('li')).toHaveLength(22)
+    expect(ranking.querySelector('li').textContent).toContain('rice')
+    expect(screen.getByRole('heading', { name: /Why rice ranked ahead of/i })).toBeTruthy()
+    expect(screen.getAllByText(/Your input:/)).toHaveLength(7)
+    expect(screen.getAllByText(/fitted mean:/i)).toHaveLength(7)
+    expect(screen.getByText(/not percentages or causal effects/i)).toBeTruthy()
+  })
 })
