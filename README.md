@@ -1,6 +1,6 @@
 # AgriApp
 
-Suggests a crop from seven soil and weather readings, entirely in your browser.
+Compares seven soil and weather readings with a crop dataset, entirely in your browser.
 
 [![CI](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/pages.yml/badge.svg)](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/pages.yml)
@@ -9,18 +9,20 @@ Suggests a crop from seven soil and weather readings, entirely in your browser.
 
 **Live demo:** https://dakuaisu.github.io/Agriculturewebsite/
 
-![AgriApp form with sample soil and weather values and the result "Recommended crop: Rice"](docs/screenshot.png)
-<sub>The form after entering a sample reading. The model recommends rice.</sub>
+![Earlier AgriApp form with sample soil and weather values and a rice result](docs/screenshot.png)
+<sub>Earlier interface shown; the current result identifies a dataset match rather than a recommendation.</sub>
 
 ## What it does
 
-You enter nitrogen, phosphorus, potassium, temperature, humidity, soil pH and rainfall. AgriApp suggests
-one of 22 crops. It's a static React site, and the model runs in the page.
+You enter nitrogen, phosphorus, potassium, temperature, humidity, soil pH and rainfall. AgriApp finds
+the closest model match among 22 crops in the dataset. It is not field advice. It's a static React site,
+and the model runs in the page.
 
 - **Runs entirely in the browser.** A Gaussian naive Bayes model is shipped as a small JSON file.
 - **No backend.** No server to host, nothing to wake up, no cold start.
 - **Inputs never leave the page.** Predicting makes no network requests.
 - **Input validation.** Each value must lie within the range seen in the training data.
+- **Input guidance.** The dataset does not document the NPK units or the duration represented by rainfall.
 - **Exact parity with scikit-learn.** A test checks that the browser returns scikit-learn's label on all
   2,200 dataset rows.
 
@@ -110,7 +112,8 @@ AUDIT.md                     findings from the 2026 cleanup
 - **Why naive Bayes:** simplicity, not accuracy. It makes 2 test errors against 5 for the 10 bagged
   decision trees used before. A gap of a few test errors isn't evidence that it's the better model.
 - **Inputs:** N 0–140, P 5–145, K 5–205, temperature 8–44 °C, humidity 14–100 %, pH 3.5–10, rainfall
-  20–299 mm. These are the ranges seen in the data, and the form rejects anything outside them.
+  20–299 mm. These are the ranges seen in the data, and the form rejects anything outside them. The
+  dataset does not document the units for N, P and K or the time period covered by rainfall.
 - **Accuracy:** 99.5% on the 440 held-out rows (438 correct). Both errors are rice predicted as jute.
   5-fold cross-validation gives 99.5% (std 0.2%). Full confusion matrix:
   [`evaluation.md`](training/evaluation.md).

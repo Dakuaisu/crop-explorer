@@ -65,4 +65,25 @@ describe('crop form', () => {
     fill({ N: '998' })
     expect(screen.getByText('Must be between 0 and 140.')).toBeTruthy()
   })
+
+  it('connects every field to its guidance and preserves it alongside errors', () => {
+    renderApp()
+    for (const input of screen.getAllByRole('spinbutton')) {
+      const hint = document.getElementById(input.getAttribute('aria-describedby'))
+      expect(hint.textContent).toContain('Dataset range:')
+      expect(input.required).toBe(true)
+    }
+    expect(document.getElementById('N-hint').textContent).toContain('units are not documented')
+    expect(document.getElementById('rainfall-hint').textContent).toContain('duration is not documented')
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    expect(screen.getByLabelText('Nitrogen (N)').getAttribute('aria-describedby')).toBe('N-hint N-error')
+  })
+
+  it('describes the result as a dataset match, not field advice', () => {
+    renderApp()
+    fill(rice)
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    expect(screen.getByRole('status').textContent).toContain('Closest crop match in this dataset')
+    expect(screen.getByRole('status').textContent).toContain('not field advice')
+  })
 })

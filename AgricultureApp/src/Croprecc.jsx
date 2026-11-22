@@ -47,13 +47,19 @@ function Croprecc() {
               min={min}
               max={max}
               step={step}
+              required
               value={values[key]}
               onChange={handleChange}
               placeholder={`${min} – ${max}`}
               aria-invalid={Boolean(errors[key])}
-              aria-describedby={errors[key] ? `${key}-error` : undefined}
+              aria-describedby={`${key}-hint${errors[key] ? ` ${key}-error` : ''}`}
               className={`mt-1 w-full rounded-sm border bg-white px-3 py-2 text-gray-900 focus:outline-hidden focus:ring-2 focus:ring-secondary ${errors[key] ? 'border-red-600' : 'border-gray-300'}`}
             />
+            <p id={`${key}-hint`} className="mt-1 text-sm text-gray-800">
+              Dataset range: {min}–{max}.
+              {['N', 'P', 'K'].includes(key) && ' NPK units are not documented in the dataset.'}
+              {key === 'rainfall' && ' Rainfall duration is not documented in the dataset.'}
+            </p>
             {errors[key] && <p id={`${key}-error`} className="mt-1 text-sm text-red-700">{errors[key]}</p>}
           </div>
         ))}
@@ -63,7 +69,8 @@ function Croprecc() {
       </form>
       {crop && (
         <div className="mt-6 rounded-lg bg-white/80 p-4 shadow-sm" role="status">
-          <p className="text-lg">Recommended crop: <strong className="capitalize">{crop}</strong></p>
+          <p className="text-lg">Closest crop match in this dataset: <strong className="capitalize">{crop}</strong></p>
+          <p className="mt-2 text-sm text-gray-800">This is not field advice or a basis for agricultural decisions.</p>
           <button onClick={reset} className="mt-3 rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-white hover:bg-primary">
             Start again
           </button>
