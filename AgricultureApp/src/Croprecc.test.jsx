@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import App from './App'
@@ -116,5 +116,54 @@ describe('crop form', () => {
     expect(screen.getAllByText(/Your input:/)).toHaveLength(7)
     expect(screen.getAllByText(/fitted mean:/i)).toHaveLength(7)
     expect(screen.getByText(/not percentages or causal effects/i)).toBeTruthy()
+  })
+
+  it('compares an independent baseline, replaces it, and removes it across navigation', () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save as baseline' }))
+
+    const comparison = () => screen.getByRole('region', { name: 'Compare baseline and current' })
+    expect(within(comparison()).getByText('No input values changed.')).toBeTruthy()
+    fireEvent.click(within(comparison()).getByRole('button', { name: 'Edit duplicate' }))
+    expect(screen.queryByRole('status')).toBeNull()
+    fill({ N: '24', P: '128', K: '196', temperature: '22.75', humidity: '90.69', ph: '5.52', rainfall: '110.43' })
+    fireEvent.click(screen.getByRole('link', { name: 'About' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Recommend', exact: true }))
+    expect(screen.getByLabelText('Nitrogen (N)').value).toBe('24')
+    expect(within(comparison()).getByRole('heading', { name: 'Baseline' }).parentElement.textContent).toContain('rice')
+    expect(within(comparison()).getByText(/Submit the current inputs/)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    expect(within(comparison()).getByRole('heading', { name: 'Current' }).parentElement.textContent).toContain('apple')
+    expect(within(comparison()).getByRole('row', { name: /Nitrogen \(N\) 90 24/ })).toBeTruthy()
+    fireEvent.click(screen.getByRole('link', { name: 'About' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Recommend', exact: true }))
+    expect(within(comparison()).getByRole('row', { name: /Nitrogen \(N\) 90 24/ })).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Replace baseline with current result' }))
+    expect(within(comparison()).getByRole('heading', { name: 'Baseline' }).parentElement.textContent).toContain('apple')
+    expect(within(comparison()).getByText('No input values changed.')).toBeTruthy()
+    fireEvent.click(within(comparison()).getByRole('button', { name: 'Remove baseline' }))
+    expect(screen.queryByRole('region', { name: 'Compare baseline and current' })).toBeNull()
+    expect(screen.getByRole('status').textContent).toContain('apple')
+  })
+
+  it('retains the baseline while the duplicate is invalid or the form is reset', () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save as baseline' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Edit duplicate' }))
+    fill({ N: '999' })
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    expect(screen.getByText('Must be between 0 and 140.')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Baseline' }).parentElement.textContent).toContain('rice')
+    fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Start again' }))
+    expect(screen.getByRole('heading', { name: 'Baseline' }).parentElement.textContent).toContain('rice')
+    expect(screen.queryByRole('status')).toBeNull()
   })
 })

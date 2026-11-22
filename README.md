@@ -28,6 +28,9 @@ and the model runs in the page.
 - **Ranked dataset matches.** Results list all 22 crops by GaussianNB log score and compare the winner
   with the runner-up using the inputs, fitted training means and feature log-score contributions. These
   differences are not percentages, causal explanations or field advice; class priors also affect the score.
+- **Baseline comparison.** Save a submitted result, edit a duplicate, and submit again to compare changed
+  inputs and outcomes side by side. You can replace or remove the baseline. It stays in memory across
+  About navigation and form resets, but is lost when the page is reloaded or closed.
 - **Exact parity with scikit-learn.** A test checks that the browser returns scikit-learn's label on all
   2,200 dataset rows.
 
