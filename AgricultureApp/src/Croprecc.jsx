@@ -11,12 +11,15 @@ function Croprecc() {
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setValues({ ...values, [name]: value })
-    setErrors({ ...errors, [name]: undefined })
+    const next = { ...values, [name]: value }
+    setValues(next)
+    setCrop(null)
+    if (errors[name]) setErrors({ ...errors, [name]: validate(next).errors[name] })
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    setCrop(null)
     const { errors: found, payload } = validate(values)
     setErrors(found)
     if (Object.keys(found).length) return
