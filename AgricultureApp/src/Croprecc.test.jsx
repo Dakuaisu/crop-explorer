@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
-import Croprecc from './Croprecc'
+import App from './App'
 
 const rice = { N: '90', P: '42', K: '43', temperature: '20.9', humidity: '82', ph: '6.5', rainfall: '203' }
 
@@ -11,11 +12,15 @@ function fill(values) {
   }
 }
 
+function renderApp() {
+  return render(<MemoryRouter><App /></MemoryRouter>)
+}
+
 afterEach(cleanup)
 
 describe('crop form', () => {
   it('clears a previous result as soon as an input changes or a submission is invalid', () => {
-    render(<Croprecc />)
+    renderApp()
     fill(rice)
     fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
     expect(screen.getByRole('status').textContent).toContain('rice')
@@ -28,7 +33,7 @@ describe('crop form', () => {
   })
 
   it('keeps a tracked error until the field is valid and updates its message', () => {
-    render(<Croprecc />)
+    renderApp()
     fill({ ...rice, N: '999' })
     fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
     fill({ N: '998' })
@@ -37,5 +42,27 @@ describe('crop form', () => {
     expect(screen.getByText('Required.')).toBeTruthy()
     fill({ N: '90' })
     expect(screen.queryByText('Required.')).toBeNull()
+  })
+
+  it('retains values and results when navigating to About and back', () => {
+    renderApp()
+    fill(rice)
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    fireEvent.click(screen.getByRole('link', { name: 'About' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Recommend', exact: true }))
+    expect(screen.getByLabelText('Nitrogen (N)').value).toBe('90')
+    expect(screen.getByRole('status').textContent).toContain('rice')
+  })
+
+  it('retains invalid values and their tracked errors across navigation', () => {
+    renderApp()
+    fill({ ...rice, N: '999' })
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    fireEvent.click(screen.getByRole('link', { name: 'About' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Recommend', exact: true }))
+    expect(screen.getByLabelText('Nitrogen (N)').value).toBe('999')
+    expect(screen.getByText('Must be between 0 and 140.')).toBeTruthy()
+    fill({ N: '998' })
+    expect(screen.getByText('Must be between 0 and 140.')).toBeTruthy()
   })
 })
