@@ -3,6 +3,7 @@ import { FIELDS, validate } from './validation'
 import { predict } from './predict'
 
 const EMPTY = Object.fromEntries(FIELDS.map((f) => [f.key, '']))
+const RICE_EXAMPLE = { N: '90', P: '42', K: '43', temperature: '20.9', humidity: '82', ph: '6.5', rainfall: '203' }
 
 function Croprecc() {
   const [values, setValues] = useState(EMPTY)
@@ -32,10 +33,19 @@ function Croprecc() {
     setErrors({})
   }
 
+  const loadExample = () => {
+    setValues({ ...RICE_EXAMPLE })
+    setErrors({})
+    setCrop(null)
+  }
+
   return (
     <div className="mx-auto max-w-xl">
       <h1 className="mb-6 text-center text-3xl font-extrabold text-background sm:text-4xl">Crop Recommendation</h1>
       <form onSubmit={handleSubmit} noValidate className="grid gap-4 rounded-lg bg-white/60 p-4 shadow-sm sm:grid-cols-2 sm:p-6">
+        <button type="button" onClick={loadExample} className="rounded-lg border border-primary px-5 py-2.5 font-medium text-background hover:bg-white sm:col-span-2">
+          Load rice example
+        </button>
         {FIELDS.map(({ key, label, min, max, step }) => (
           <div key={key}>
             <label htmlFor={key} className="block text-sm font-medium text-gray-800">{label}</label>

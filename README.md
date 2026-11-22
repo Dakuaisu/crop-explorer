@@ -23,6 +23,8 @@ and the model runs in the page.
 - **Inputs never leave the page.** Predicting makes no network requests.
 - **Input validation.** Each value must lie within the range seen in the training data.
 - **Input guidance.** The dataset does not document the NPK units or the duration represented by rainfall.
+- **Editable example.** “Load rice example” fills N 90, P 42, K 43, temperature 20.9 °C, humidity 82%,
+  pH 6.5 and rainfall 203 mm. It does not run the model until you submit the form.
 - **Exact parity with scikit-learn.** A test checks that the browser returns scikit-learn's label on all
   2,200 dataset rows.
 

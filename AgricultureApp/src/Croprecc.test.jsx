@@ -86,4 +86,22 @@ describe('crop form', () => {
     expect(screen.getByRole('status').textContent).toContain('Closest crop match in this dataset')
     expect(screen.getByRole('status').textContent).toContain('not field advice')
   })
+
+  it('loads the editable rice example without submitting and clears old state', () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    expect(screen.getAllByText('Required.')).toHaveLength(7)
+    fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
+    for (const [name, value] of Object.entries(rice)) {
+      expect(document.querySelector(`[name="${name}"]`).value).toBe(value)
+    }
+    expect(screen.queryByText('Required.')).toBeNull()
+    expect(screen.queryByRole('status')).toBeNull()
+    fill({ N: '91' })
+    expect(screen.getByLabelText('Nitrogen (N)').value).toBe('91')
+    fireEvent.click(screen.getByRole('button', { name: 'Recommend a crop' }))
+    expect(screen.getByRole('status').textContent).toContain('rice')
+    fireEvent.click(screen.getByRole('button', { name: 'Load rice example' }))
+    expect(screen.queryByRole('status')).toBeNull()
+  })
 })
