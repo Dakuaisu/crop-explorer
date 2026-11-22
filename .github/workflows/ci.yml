@@ -20,6 +20,7 @@ jobs:
           cache-dependency-path: training/requirements.txt
       - run: pip install -r requirements.txt
       - run: ruff check .
+      - run: python -m unittest test_held_out_samples
       - run: python train.py
       - name: Retrain check (report and input ranges unchanged)
         run: git diff --exit-code -- evaluation.md feature_ranges.json

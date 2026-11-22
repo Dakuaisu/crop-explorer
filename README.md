@@ -10,21 +10,24 @@ Compares seven soil and weather readings with a crop dataset, entirely in your b
 **Live demo:** https://dakuaisu.github.io/Agriculturewebsite/
 
 ![Earlier AgriApp form with sample soil and weather values and a rice result](docs/screenshot.png)
-<sub>Earlier interface shown; the current result identifies a dataset match rather than a recommendation.</sub>
+<sub>Earlier interface shown; the current interface displays model predictions rather than recommendations.</sub>
 
 ## What it does
 
-You enter nitrogen, phosphorus, potassium, temperature, humidity, soil pH and rainfall. AgriApp finds
-the closest model match among 22 crops in the dataset. It is not field advice. It's a static React site,
-and the model runs in the page.
+Explore crop predictions from nitrogen, phosphorus, potassium, temperature, humidity, soil pH and rainfall.
+AgriApp predicts one of 22 crops in the dataset. It is not field advice. It's a static React site, and the
+model runs in the page.
 
 - **Runs entirely in the browser.** A Gaussian naive Bayes model is shipped as a small JSON file.
 - **No backend.** No server to host, nothing to wake up, no cold start.
 - **Inputs never leave the page.** Predicting makes no network requests.
 - **Input validation.** Each value must lie within the range seen in the training data.
 - **Input guidance.** The dataset does not document the NPK units or the duration represented by rainfall.
-- **Editable example.** “Load rice example” fills N 90, P 42, K 43, temperature 20.9 °C, humidity 82%,
-  pH 6.5 and rainfall 203 mm. It does not run the model until you submit the form.
+- **Labeled held-out samples.** “Try a sample” immediately predicts rice for a recorded rice row;
+  “Try a case the model got wrong” immediately predicts jute for a different recorded rice row. Both use
+  exact, editable readings from the 80/20 held-out split. Editing a sample marks it “Modified sample” and
+  removes the recorded crop and correctness comparison, including when the edited readings are submitted.
+  The rows are zero-based data indices 0 and 42 in the CSV (lines 2 and 44 including the header).
 - **Ranked dataset matches.** Results list all 22 crops by GaussianNB log score and compare the winner
   with the runner-up using the inputs, fitted training means and feature log-score contributions. These
   differences are not percentages, causal explanations or field advice; class priors also affect the score.
@@ -81,7 +84,7 @@ python train.py
 Run the checks that CI runs:
 
 ```sh
-cd training && ruff check . && python train.py && git diff --exit-code -- .
+cd training && ruff check . && python -m unittest test_held_out_samples && python train.py && git diff --exit-code -- .
 cd AgricultureApp && npm run lint && npm test && npm run build
 ```
 
@@ -102,6 +105,8 @@ training/
   data/                      dataset and its licence notice
   model.json                 parameters used by the browser
   sklearn_predictions.json   scikit-learn's label for every dataset row
+  held_out_samples.json      exact labeled samples from the test split
+  test_held_out_samples.py   split membership, source rows and prediction provenance
   feature_ranges.json        allowed input ranges
   evaluation.md              accuracy, baselines, confusion matrix
 .github/workflows/           CI and GitHub Pages deploy

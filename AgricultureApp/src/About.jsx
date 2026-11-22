@@ -5,7 +5,7 @@ function About() {
     <article className="mx-auto max-w-xl space-y-4 rounded-lg bg-white/60 p-4 text-gray-900 shadow-sm sm:p-6">
       <h1 className="text-3xl font-extrabold text-background">About</h1>
       <p>
-        AgriApp suggests one of 22 crops from seven numbers: soil nitrogen, phosphorus and potassium,
+        AgriApp predicts one of 22 crops from seven numbers: soil nitrogen, phosphorus and potassium,
         temperature, humidity, soil pH and rainfall. It was a 2024 college group project.
       </p>
       <h2 className="text-xl font-bold">How it works</h2>
@@ -23,7 +23,8 @@ function About() {
         The model scores about 99% on held-out data, but that says more about the dataset than the model:
         decision trees score about the same, and naive Bayes was picked for simplicity, not accuracy. The dataset was built by augmenting Indian rainfall,
         climate and fertiliser data, and the method isn&apos;t documented, so treat it as partly synthetic.
-        Inputs are limited to the ranges seen in that data. This is a student project, not agronomic advice.
+        Inputs are limited to the ranges seen in that data. The sample cases show recorded labels from the
+        held-out split alongside the model&apos;s predictions. This is a student project, not agronomic advice.
       </p>
       <p>
         Full numbers and the confusion matrix are in the{' '}

@@ -13,7 +13,7 @@ function Navigation() {
           <span className="text-2xl font-semibold text-text">AgriApp</span>
         </NavLink>
         <div className="flex gap-1">
-          <NavLink to="/" end className={linkClass}>Recommend</NavLink>
+          <NavLink to="/" end className={linkClass}>Predict</NavLink>
           <NavLink to="/about" className={linkClass}>About</NavLink>
         </div>
       </div>
