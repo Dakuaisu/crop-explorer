@@ -60,7 +60,7 @@ function Croprecc() {
       values: { ...result.values },
       draft: { ...result.draft },
       ranking: result.ranking.map((entry) => ({ ...entry })),
-      fromSample: Boolean(sample),
+      sample,
     })
   }
 
@@ -68,7 +68,7 @@ function Croprecc() {
     setValues({ ...baseline.draft })
     setErrors({})
     setResult(null)
-    setSample(baseline.fromSample ? { modified: true } : null)
+    setSample(baseline.sample)
     firstInput.current?.focus()
   }
 

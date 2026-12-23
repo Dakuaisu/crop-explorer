@@ -63,17 +63,23 @@ describe('held-out sample workflow', () => {
     expect(screen.queryByText(/(?:does not )?match(?:es)? recorded crop/i)).toBeNull()
   })
 
-  it('keeps a duplicated sample modified and hides its recorded crop after prediction', () => {
+  it('marks a duplicated sample as modified only once a reading changes', () => {
     renderApp()
     fireEvent.click(screen.getByRole('button', { name: 'Try a sample' }))
     fireEvent.click(screen.getByRole('button', { name: 'Save as baseline' }))
     fireEvent.click(screen.getByRole('button', { name: 'Edit duplicate' }))
-    expect(screen.getByText('Modified sample')).toBeTruthy()
-    expect(screen.queryByText(/recorded crop:/i)).toBeNull()
+    expect(screen.queryByText('Modified sample')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Run prediction' }))
+    expect(screen.getByRole('status').textContent).toMatch(/recorded crop:\s*rice/i)
 
+    changeNitrogen('91')
     fireEvent.click(screen.getByRole('button', { name: 'Run prediction' }))
     expect(screen.getByText('Modified sample')).toBeTruthy()
     expect(screen.queryByText(/recorded crop:/i)).toBeNull()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Replace baseline with current result' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Edit duplicate' }))
+    expect(screen.getByText('Modified sample')).toBeTruthy()
   })
 
   it('uses all edited readings for a new prediction without claiming a recorded crop', () => {
