@@ -3,8 +3,8 @@
 @theme {
   --color-text: #f2ecac;
   --color-background: #143302;
-  --color-primary: #637462;
-  --color-secondary: #6d835c;
+  --color-primary: #445343;
+  --color-secondary: #4f6340;
 }
 
 @layer base {
