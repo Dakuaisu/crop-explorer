@@ -137,6 +137,9 @@ function Croprecc() {
         <button type="submit" className="rounded-lg bg-secondary px-5 py-2.5 font-medium text-white hover:bg-primary sm:col-span-2">
           Run prediction
         </button>
+        <button type="button" onClick={reset} className="rounded-lg border border-primary px-5 py-2.5 font-medium text-background hover:bg-white sm:col-span-2">
+          Start again
+        </button>
       </form>
       {baseline && (
         <section aria-labelledby="comparison-title" className="mt-6 rounded-lg bg-white/80 p-4 text-gray-900 shadow-sm sm:p-6">
@@ -211,9 +214,6 @@ function Croprecc() {
               </li>
             ))}
           </ul>
-          <button onClick={reset} className="mt-6 rounded-lg bg-secondary px-4 py-2 text-sm font-medium text-white hover:bg-primary">
-            Start again
-          </button>
         </section>
       )}
     </div>

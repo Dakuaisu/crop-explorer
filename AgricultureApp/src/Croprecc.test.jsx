@@ -198,4 +198,14 @@ describe('crop form', () => {
     expect(region.closest('[aria-live]')).toBeNull()
     expect(region.textContent).toContain('Model prediction')
   })
+
+  it('clears a partly filled or invalid form without needing a result', () => {
+    renderApp()
+    fill({ N: '999' })
+    submit()
+    fireEvent.click(screen.getByRole('button', { name: 'Start again' }))
+    expect(screen.getByLabelText('Nitrogen (N)').value).toBe('')
+    expect(screen.queryByText('Required.')).toBeNull()
+    expect(screen.queryByText('Must be between 0 and 140.')).toBeNull()
+  })
 })
