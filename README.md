@@ -2,12 +2,12 @@
 
 Compares seven soil and weather readings with a crop dataset, entirely in your browser.
 
-[![CI](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/ci.yml)
-[![Deploy](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/pages.yml/badge.svg)](https://github.com/Dakuaisu/Agriculturewebsite/actions/workflows/pages.yml)
-[![Live demo](https://img.shields.io/badge/demo-live-6d835c)](https://dakuaisu.github.io/Agriculturewebsite/)
+[![CI](https://github.com/Dakuaisu/crop-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakuaisu/crop-explorer/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Dakuaisu/crop-explorer/actions/workflows/pages.yml/badge.svg)](https://github.com/Dakuaisu/crop-explorer/actions/workflows/pages.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-6d835c)](https://dakuaisu.github.io/crop-explorer/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Live demo:** https://dakuaisu.github.io/Agriculturewebsite/
+**Live demo:** https://dakuaisu.github.io/crop-explorer/
 
 ![AgriApp home page: “Explore crop predictions” above misty green tea gardens, with buttons to try a sample](docs/screenshot.png)
 <sub>Start from a sample the model gets right, or one it gets wrong.</sub>

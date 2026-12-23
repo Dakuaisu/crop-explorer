@@ -11,7 +11,7 @@ function Footer() {
         <div className="flex flex-col gap-2 border-t border-line pt-3 sm:flex-row sm:justify-between">
           <p>
             Built in 2024 by Adnan Rashid, Anushikha Singh and Utkarsh Dwivedi.{' '}
-            <a href="https://github.com/Dakuaisu/Agriculturewebsite" className={linkClass}>Source</a>
+            <a href="https://github.com/Dakuaisu/crop-explorer" className={linkClass}>Source</a>
           </p>
           <p>
             Photos (CC0):{' '}

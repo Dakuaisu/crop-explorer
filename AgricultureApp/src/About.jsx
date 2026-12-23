@@ -1,7 +1,7 @@
 import small from './Images/about-1200.webp'
 import large from './Images/about-2400.webp'
 
-const REPO = 'https://github.com/Dakuaisu/Agriculturewebsite'
+const REPO = 'https://github.com/Dakuaisu/crop-explorer'
 const linkClass = 'text-leaf-deep underline underline-offset-4'
 
 function About() {
