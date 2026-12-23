@@ -9,8 +9,8 @@ Compares seven soil and weather readings with a crop dataset, entirely in your b
 
 **Live demo:** https://dakuaisu.github.io/Agriculturewebsite/
 
-![AgriApp showing a held-out sample recorded as rice that the model predicts as jute](docs/screenshot.png)
-<sub>A held-out rice row that the model gets wrong, predicting jute.</sub>
+![AgriApp home page: “Explore crop predictions” above misty green tea gardens, with buttons to try a sample](docs/screenshot.png)
+<sub>Start from a sample the model gets right, or one it gets wrong.</sub>
 
 ## What it does
 
@@ -98,7 +98,8 @@ AgricultureApp/              React + Vite site
   src/predict.js             naive Bayes prediction in JavaScript
   src/predict.test.js        parity test against scikit-learn
   src/validation.js          input checks using feature_ranges.json
-  src/Croprecc.jsx           the form
+  src/Croprecc.jsx           prediction page: form state and layout
+  src/index.css              design tokens (colour, type, radius) and shared styles
   src/About.jsx              about page
 training/
   train.py                   trains, evaluates and exports the model
@@ -159,3 +160,7 @@ and the model was rebuilt and tested, as recorded in [AUDIT.md](AUDIT.md).
 
 The code is released under the [MIT License](LICENSE). The dataset is licensed separately under
 Apache 2.0; see [`training/data/NOTICE.md`](training/data/NOTICE.md).
+
+The photos are CC0, from Wikimedia Commons:
+[Amidst the Tea Gardens](https://commons.wikimedia.org/wiki/File:Amidst_the_Tea_Gardens_(Unsplash).jpg) by Vivek Kumar and
+[Foggy Foliage](https://commons.wikimedia.org/wiki/File:Foggy_Foliage_(Unsplash).jpg) by Will Langenberg.

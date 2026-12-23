@@ -16,7 +16,7 @@ function changeNitrogen(value) {
 }
 
 describe('held-out sample workflow', () => {
-  it('runs the correct sample immediately and shows its recorded crop before the form', () => {
+  it('runs the correct sample immediately and takes the visitor to its recorded crop', () => {
     renderApp()
     fireEvent.click(screen.getByRole('button', { name: 'Try a sample' }))
 
@@ -24,7 +24,7 @@ describe('held-out sample workflow', () => {
     expect(result.textContent).toMatch(/model prediction:\s*rice/i)
     expect(result.textContent).toMatch(/recorded crop:\s*rice/i)
     expect(result.textContent).toMatch(/matches recorded crop/i)
-    expect(result.compareDocumentPosition(document.querySelector('form')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(document.activeElement.textContent).toBe('Model prediction: rice')
     expect(screen.getAllByRole('spinbutton')).toHaveLength(7)
     for (const input of screen.getAllByRole('spinbutton')) expect(input.value).not.toBe('')
   })
