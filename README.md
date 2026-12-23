@@ -9,8 +9,8 @@ Compares seven soil and weather readings with a crop dataset, entirely in your b
 
 **Live demo:** https://dakuaisu.github.io/Agriculturewebsite/
 
-![Earlier AgriApp form with sample soil and weather values and a rice result](docs/screenshot.png)
-<sub>Earlier interface shown; the current interface displays model predictions rather than recommendations.</sub>
+![AgriApp showing a held-out sample recorded as rice that the model predicts as jute](docs/screenshot.png)
+<sub>A held-out rice row that the model gets wrong, predicting jute.</sub>
 
 ## What it does
 
