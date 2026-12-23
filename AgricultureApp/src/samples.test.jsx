@@ -53,7 +53,7 @@ describe('held-out sample workflow', () => {
     expect(screen.getByText('Modified sample')).toBeTruthy()
     expect(screen.queryByText(/recorded crop:/i)).toBeNull()
     expect(screen.queryByText(/(?:does not )?match(?:es)? recorded crop/i)).toBeNull()
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('heading', { name: /Model prediction/ })).toBeNull()
 
     changeNitrogen(original)
     fireEvent.click(screen.getByRole('button', { name: 'Run prediction' }))

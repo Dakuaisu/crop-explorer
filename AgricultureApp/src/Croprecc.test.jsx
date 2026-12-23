@@ -40,9 +40,9 @@ describe('crop form', () => {
     expect(screen.getByRole('status').textContent).toContain('rice')
 
     fill({ N: '999' })
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('heading', { name: /Model prediction/ })).toBeNull()
     submit()
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('heading', { name: /Model prediction/ })).toBeNull()
     expect(screen.getByText('Must be between 0 and 140.')).toBeTruthy()
   })
 
@@ -142,7 +142,7 @@ describe('crop form', () => {
     const comparison = () => screen.getByRole('region', { name: 'Compare baseline and current' })
     expect(within(comparison()).getByText('No input values changed.')).toBeTruthy()
     fireEvent.click(within(comparison()).getByRole('button', { name: 'Edit duplicate' }))
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('heading', { name: /Model prediction/ })).toBeNull()
     fill({ N: '24', P: '128', K: '196', temperature: '22.75', humidity: '90.69', ph: '5.52', rainfall: '110.43' })
     navigateBack()
     expect(screen.getByLabelText('Nitrogen (N)').value).toBe('24')
@@ -177,6 +177,25 @@ describe('crop form', () => {
     submit()
     fireEvent.click(screen.getByRole('button', { name: 'Start again' }))
     expect(screen.getByRole('heading', { name: 'Baseline' }).parentElement.textContent).toContain('rice')
-    expect(screen.queryByRole('status')).toBeNull()
+    expect(screen.queryByRole('heading', { name: /Model prediction/ })).toBeNull()
+  })
+
+  it('moves focus to the first invalid field, then to the result once the form is valid', () => {
+    renderApp()
+    fill({ ...rice, P: '999', ph: '99' })
+    submit()
+    expect(document.activeElement.id).toBe('P')
+    fill({ P: '42', ph: '6.5' })
+    submit()
+    expect(document.activeElement.textContent).toBe('Model prediction: rice')
+  })
+
+  it('announces results through a single persistent live region', () => {
+    renderApp()
+    const region = screen.getByRole('status')
+    runSample()
+    expect(screen.getAllByRole('status')).toEqual([region])
+    expect(region.closest('[aria-live]')).toBeNull()
+    expect(region.textContent).toContain('Model prediction')
   })
 })

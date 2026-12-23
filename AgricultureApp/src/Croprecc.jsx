@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { FIELDS, validate } from './validation'
 import { explainMatches, rankMatches } from './predict'
 import samples from '../../training/held_out_samples.json'
@@ -12,6 +13,7 @@ function Croprecc() {
   const [baseline, setBaseline] = useState(null)
   const [sample, setSample] = useState(null)
   const firstInput = useRef(null)
+  const resultHeading = useRef(null)
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -33,7 +35,10 @@ function Croprecc() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    runPrediction(values)
+    const form = e.currentTarget
+    flushSync(() => runPrediction(values))
+    const target = form.querySelector('[aria-invalid="true"]') ?? resultHeading.current
+    target.focus()
   }
 
   const reset = () => {
@@ -82,13 +87,13 @@ function Croprecc() {
           Try a case the model got wrong
         </button>
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div role="status">
         {sample?.modified && <p className="mt-4 font-medium text-background">Modified sample</p>}
         {result && (
           <section className="mt-4 rounded-lg bg-white/80 p-4 text-gray-900 shadow-sm sm:p-6">
-            <div role="status">
+            <div>
               {sample && !sample.modified && <p className="text-sm font-medium">Held-out sample</p>}
-              <h2 className="text-xl font-bold">Model prediction: <span className="capitalize">{result.ranking[0].crop}</span></h2>
+              <h2 ref={resultHeading} tabIndex={-1} className="text-xl font-bold focus:outline-hidden">Model prediction: <span className="capitalize">{result.ranking[0].crop}</span></h2>
               {sample && !sample.modified && (
                 <>
                   <p className="mt-1">Recorded crop: <strong className="capitalize">{sample.recordedCrop}</strong></p>
